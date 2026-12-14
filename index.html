@@ -8,7 +8,7 @@
   <!-- フォント（BASEに近い雰囲気） -->
   <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="style.css?v=20261031-pastel-categories" />
+  <link rel="stylesheet" href="style.css?v=20261214-navy-yellow" />
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="images/makinatsu_icon_192.png">
 <meta name="theme-color" content="#ffffff">
@@ -139,7 +139,9 @@
       <section class="form-section">
         <div id="bagColorControl">
         <h2 class="section-title">バッグカラーを選ぶ</h2>
-        <div class="select-row"><label class="sr-only" for="bagSelect">バッグカラー</label><select id="bagSelect"></select></div>
+        <select id="bagSelect" hidden></select>
+        <div id="bagSwatches" class="bag-swatches" role="group" aria-label="バッグカラー"></div>
+        <p id="activeBagColor" class="active-bag-color" aria-live="polite"></p>
         </div>
 
         <h2 class="section-title">アップリケを選ぶ</h2>
@@ -149,7 +151,8 @@
           <button class="category-btn" data-category="その他">その他の生き物</button>
         </div>
         <div class="search-row"><label for="appliqueSearch">名前で探す</label><input id="appliqueSearch" type="search" placeholder="例：ウミガメ、ティラノ" autocomplete="off"></div>
-        <div class="select-row"><label class="sr-only" for="appliqueSelect">アップリケ一覧</label><select id="appliqueSelect"></select></div>
+        <select id="appliqueSelect" hidden></select>
+        <p class="gallery-instruction">好きな生きものの絵をタップ</p>
         <p id="appliqueCount" class="result-count" aria-live="polite"></p>
         <div id="appliqueGallery" class="applique-gallery" aria-label="アップリケを写真で選ぶ"></div>
 
@@ -238,9 +241,8 @@
         </div>
 
         <section class="snapshot-howto">
-          <h3 class="snapshot-howto-title">📷 赤枠の中をスクショしてください</h3>
           <p class="snapshot-howto-text">
-            赤枠内のバッグ画像・選んだ内容・金額が分かるように撮ってください。１枚に収まらない場合は、上下に分けて２枚以上でも大丈夫です。撮った画像を、下の相談先からお送りください。
+            1枚に収まらない場合は、上下に分けて撮っていただいて大丈夫です。撮った画像は、下のご相談先からお送りください。
           </p>
         </section>
 
@@ -266,6 +268,6 @@
     </div>
     <div class="mini-details"><span id="miniLabel"></span><strong id="miniPrice" class="mini-price"></strong><button id="returnToPreview" type="button">大きく見て調整 ↑</button><button id="miniSaveCombination" type="button">＋ この組み合わせを保存</button><p id="miniSaveStatus" class="mini-save-status" role="status"></p><div class="mini-actions"><button id="miniPriceOptions" type="button">オプション</button><button id="jumpToComparison" type="button">保存した３点を比較</button></div></div>
   </aside>
-  <script src="script.js?v=20261031-mobile-color"></script>
+  <script src="script.js?v=20261214-color-swatches"></script>
 </body>
 </html>

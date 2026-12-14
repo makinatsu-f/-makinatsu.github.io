@@ -3,28 +3,28 @@
 // バッグ一覧（/assets/bags/）
 const bags = [
   // 単色
-  { id: "bag-egg-yellow",       label: "エッグ（単色）",          file: "bag-egg-yellow.png" },
-  { id: "bag-deep-bordeaux",    label: "ボルドー（単色）",        file: "bag-deep-bordeaux.png" },
-  { id: "bag-soft-pink",        label: "ライトピンク（単色）",    file: "bag-soft-pink.png" },
-  { id: "bag-true-blue",        label: "ブルー（単色）",          file: "bag-true-blue.png" },
-  { id: "bag-sax-blue",         label: "サックス（単色）",        file: "bag-sax-blue.png" },
-  { id: "bag-ash-gray",         label: "グレー（単色）",          file: "bag-ash-gray.png" },
-  { id: "bag-deep-navy",        label: "ネイビー（単色）",        file: "bag-deep-navy.png" },
-  { id: "bag-night-black",      label: "ブラック（単色）",        file: "bag-night-black.png" },
-  { id: "bag-sage-khaki",       label: "カーキ（単色）",          file: "bag-sage-khaki.png" },
-  { id: "bag-forest-green",     label: "フォレストグリーン（単色）", file: "bag-forest-green.png" },
-  { id: "bag-cocoa-brown",      label: "ココアブラウン（単色）",  file: "bag-cocoa-brown.png" },
+  { id: "bag-egg-yellow",       label: "エッグ（単色）",          file: "bag-egg-yellow.png", colors: "#f9b027" },
+  { id: "bag-deep-bordeaux",    label: "ボルドー（単色）",        file: "bag-deep-bordeaux.png", colors: "#b70020" },
+  { id: "bag-soft-pink",        label: "ライトピンク（単色）",    file: "bag-soft-pink.png", colors: "#fcb1c7" },
+  { id: "bag-true-blue",        label: "ブルー（単色）",          file: "bag-true-blue.png", colors: "#0041d7" },
+  { id: "bag-sax-blue",         label: "サックス（単色）",        file: "bag-sax-blue.png", colors: "#95cdf8" },
+  { id: "bag-ash-gray",         label: "グレー（単色）",          file: "bag-ash-gray.png", colors: "#c7c9d1" },
+  { id: "bag-deep-navy",        label: "ネイビー（単色）",        file: "bag-deep-navy.png", colors: "#111943" },
+  { id: "bag-night-black",      label: "ブラック（単色）",        file: "bag-night-black.png", colors: "#181925" },
+  { id: "bag-sage-khaki",       label: "カーキ（単色）",          file: "bag-sage-khaki.png", colors: "#9faa75" },
+  { id: "bag-forest-green",     label: "フォレストグリーン（単色）", file: "bag-forest-green.png", colors: "#337742" },
+  { id: "bag-cocoa-brown",      label: "ココアブラウン（単色）",  file: "bag-cocoa-brown.png", colors: "#51362a" },
 
   // ツートン
-  { id: "bag-blue-navy",        label: "ブルー × ネイビー",       file: "bag-blue-navy.png" },
-  { id: "bag-sax-navy",         label: "サックス × ネイビー",     file: "bag-sax-navy.png" },
-  { id: "bag-gray-navy",        label: "グレー × ネイビー",       file: "bag-gray-navy.png" },
-  { id: "bag-brown-navy",       label: "ブラウン × ネイビー",     file: "bag-brown-navy.png" },
-  { id: "bag-sax-brown",        label: "サックス × ブラウン",     file: "bag-sax-brown.png" },
-  { id: "bag-khaki-brown",      label: "カーキ × ブラウン",       file: "bag-khaki-brown.png" },
-  { id: "bag-pink-brown",       label: "ピンク × ブラウン",       file: "bag-pink-brown.png" },
-  { id: "bag-egg-brown",        label: "エッグ × ブラウン",       file: "bag-egg-brown.png" },
-  { id: "bag-green-navy",       label: "グリーン × ネイビー",     file: "bag-green-navy.png" }
+  { id: "bag-blue-navy",        label: "ブルー × ネイビー",       file: "bag-blue-navy.png", colors: "#0041d7 #111943" },
+  { id: "bag-sax-navy",         label: "サックス × ネイビー",     file: "bag-sax-navy.png", colors: "#95cdf8 #111943" },
+  { id: "bag-gray-navy",        label: "グレー × ネイビー",       file: "bag-gray-navy.png", colors: "#c7c9d1 #111943" },
+  { id: "bag-brown-navy",       label: "ブラウン × ネイビー",     file: "bag-brown-navy.png", colors: "#805744 #111943" },
+  { id: "bag-sax-brown",        label: "サックス × ブラウン",     file: "bag-sax-brown.png", colors: "#95cdf8 #51362a" },
+  { id: "bag-khaki-brown",      label: "カーキ × ブラウン",       file: "bag-khaki-brown.png", colors: "#c7d6a5 #51362a" },
+  { id: "bag-pink-brown",       label: "ピンク × ブラウン",       file: "bag-pink-brown.png", colors: "#ffd6e5 #51362a" },
+  { id: "bag-egg-brown",        label: "エッグ × ブラウン",       file: "bag-egg-brown.png", colors: "#f9b027 #51362a" },
+  { id: "bag-green-navy",       label: "グリーン × ネイビー",     file: "bag-green-navy.png", colors: "#337742 #111943" }
 ];
 
 // アップリケ一覧（/assets/appliques/）
@@ -223,6 +223,8 @@ const basicSizes = {
 // ==== 要素取得 =====================================================
 
 const bagSelect = document.getElementById("bagSelect");
+const bagSwatches = document.getElementById("bagSwatches");
+const activeBagColor = document.getElementById("activeBagColor");
 const appliqueSelect = document.getElementById("appliqueSelect");
 
 const bagImage = document.getElementById("bagImage");
@@ -265,6 +267,23 @@ function init() {
     opt.value = b.id;
     opt.textContent = b.label;
     bagSelect.appendChild(opt);
+
+    const swatch = document.createElement("button");
+    swatch.type = "button";
+    swatch.className = "bag-swatch";
+    swatch.dataset.bag = b.id;
+    swatch.setAttribute("aria-label", b.label);
+    swatch.title = b.label;
+
+    const [top, bottom] = b.colors.split(" ");
+    swatch.style.setProperty("--swatch", bottom
+      ? `linear-gradient(${top} 58%, ${bottom} 58%)`
+      : top);
+    swatch.addEventListener("click", () => {
+      bagSelect.value = b.id;
+      updateBag();
+    });
+    bagSwatches.append(swatch);
   });
 
   // アップリケ（初期カテゴリ）を投入
@@ -284,7 +303,6 @@ function init() {
   appliqueSearch.addEventListener("input", renderGallery);
 
   // イベント
-  bagSelect.addEventListener("change", updateBag);
   appliqueSelect.addEventListener("change", () => {
     resetAppliqueTransform();
     updateApplique();
@@ -345,6 +363,10 @@ function updateBag() {
   bagImage.src = src;
   snapshotBagImage.src = src;
 
+  for (const swatch of bagSwatches.children) {
+    swatch.setAttribute("aria-pressed", String(swatch.dataset.bag === bag.id));
+  }
+  activeBagColor.textContent = `選択中：${bag.label}`;
   bagNameLabel.textContent = bag.label;
   snapshotBagLabel.textContent = bag.label;
 
