@@ -37,6 +37,7 @@ const appliques = [
   { id: "stegosaurus",       label: "ステゴサウルス",                  file: "stegosaurus.png",         category: "恐竜" },
   { id: "diplodocus",        label: "ディプロドクス",                  file: "diplodocus.png",          category: "恐竜" },
   { id: "triceratops",       label: "トリケラトプス",                  file: "triceratops.png",         category: "恐竜" },
+  { id: "pteranodon",        label: "プテラノドン",                    file: "pteranodon.png",          category: "恐竜" },
   { id: "velociraptor",      label: "ヴェロキラプトル",                file: "velociraptor.png",        category: "恐竜" },
   { id: "mosasaurus",        label: "モササウルス",                    file: "mosasaurus.png",          category: "恐竜" },
   { id: "dunkleosteus",      label: "ダンクルオステウス",              file: "dunkleosteus.png",        category: "恐竜" },
@@ -111,6 +112,7 @@ const basePrices = {
   "stegosaurus": 8350,
   "diplodocus": 8350,
   "triceratops": 8350,
+  "pteranodon": 8350,
   "velociraptor": 6350,
   "mosasaurus": 6350,
   "dunkleosteus": 6350,
@@ -169,6 +171,7 @@ const basicSizes = {
   "stegosaurus": 100.6,
   "diplodocus": 102.9,
   "triceratops": 105.7,
+  "pteranodon": 100,
   "velociraptor": 87.3,
   "mosasaurus": 80,
   "dunkleosteus": 83.4,
@@ -409,8 +412,9 @@ function toggleFlip() {
 
 function resetAppliqueTransform() {
   isFlipped = false;
-  appliqueImage.style.left = "60%";
-  appliqueImage.style.top = "55%";
+  const centered = appliqueSelect.value === "pteranodon";
+  appliqueImage.style.left = centered ? "50%" : "60%";
+  appliqueImage.style.top = centered ? "60%" : "55%";
   updateAppliqueScale();
 }
 
