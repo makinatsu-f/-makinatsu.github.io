@@ -171,7 +171,7 @@ const basicSizes = {
   "stegosaurus": 100.6,
   "diplodocus": 102.9,
   "triceratops": 105.7,
-  "pteranodon": 90,
+  "pteranodon": 85.5,
   "velociraptor": 87.3,
   "mosasaurus": 80,
   "dunkleosteus": 83.4,
