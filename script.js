@@ -171,7 +171,7 @@ const basicSizes = {
   "stegosaurus": 100.6,
   "diplodocus": 102.9,
   "triceratops": 105.7,
-  "pteranodon": 100,
+  "pteranodon": 90,
   "velociraptor": 87.3,
   "mosasaurus": 80,
   "dunkleosteus": 83.4,
@@ -413,8 +413,8 @@ function toggleFlip() {
 function resetAppliqueTransform() {
   isFlipped = false;
   const centered = appliqueSelect.value === "pteranodon";
-  appliqueImage.style.left = centered ? "50%" : "60%";
-  appliqueImage.style.top = centered ? "60%" : "55%";
+  appliqueImage.style.left = centered ? "46.5%" : "60%";
+  appliqueImage.style.top = centered ? "58%" : "55%";
   updateAppliqueScale();
 }
 
