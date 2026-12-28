@@ -1,10 +1,23 @@
-// 掲載期限を過ぎたら古い納期を案内しない。
-const ikaSchedule={paused:false,estimate:'2027年1月中旬ごろ',until:'2027-01-01T00:00:00+09:00'}
+let ikaSchedule=null
 function shippingText(){
  const latest='最新の発送予定はInstagramのハイライトをご確認ください。'
+ if(!ikaSchedule)return latest
  if(ikaSchedule.paused)return '現在、新規オーダーの受付を一時停止しています。'+latest
- return (Date.now()<Date.parse(ikaSchedule.until)?'12月28日時点の発送の目安は'+ikaSchedule.estimate+'です。お届け日とは異なります。\n':'')+latest
+ return (ikaSchedule.shipping?ikaSchedule.updated+' 更新　発送の目安は'+ikaSchedule.shipping+'です。お届け日とは異なります。\n':'')+latest
 }
+async function loadIkaSchedule(){
+ try{
+  const r=await fetch('https://makinatsu-ika-counter.goodeft1.chatgpt.site/schedule',{credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store'})
+  if(!r.ok)return
+  const info=await r.json()
+  if(typeof info.shipping!=='string'||typeof info.updated!=='string'||![0,1].includes(info.paused))return
+  ikaSchedule=info
+  const banner=document.getElementById('ikaPause')
+  banner.hidden=!info.paused
+ }catch{}
+}
+loadIkaSchedule()
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadIkaSchedule()})
 const ikaTopics=new Set('開く コピー LINE minne 納期・発送 サイズ・持ち手 生き物・両面 刺しゅう・セット ほかの袋・単品 お手入れ・修理 ギフト・写真 注文・変更 深海魚 深海の生き物 カブトムシ クワガタ 昆虫 恐竜・古生物 サメ クジラ ペンギン 海の生き物 魚 爬虫類 個別の生き物 非掲載 料金 未回答'.split(' '))
 function recordIka(topic){
  if(location.origin!=='https://makinatsu-github-io.lolipop-now.app'||!ikaTopics.has(topic))return
