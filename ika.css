@@ -1,0 +1,92 @@
+
+#ik,[data-ika]{font-family:"Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;color:#182953;font-size:15px;line-height:1.65;text-align:left}
+#ik *{box-sizing:border-box}
+#ik [hidden]{display:none!important}
+#ik button,#ik a,[data-ika] button{display:block;text-decoration:none;cursor:pointer;background:white;color:#192b53;border:1px solid #d5dce6;border-radius:14px;font:inherit;font-weight:bold;line-height:1.55;padding:10px 12px;text-align:left;min-height:42px}
+@media (hover:hover) and (pointer:fine){
+ #ikActions button:not(.important):hover,#ikActions a:hover{border-color:#384977;background:#fff5ca;color:#192b53}
+ #ikActions button.important:hover,[data-ika] button:hover{background:#284577;color:white}
+}
+#ikActions button:active,#ikActions a:active,[data-ika] button:active{background:#ffed9c;color:#172a54;border-color:#172a54}
+#ikActions button,#ikActions a,[data-ika] button{-webkit-text-fill-color:currentColor}
+#ik #callIka{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));background:transparent;appearance:none;-webkit-appearance:none;padding:0;border:0;box-shadow:none;z-index:150;display:flex;flex-direction:column;align-items:center;width:58px;border-radius:18px;line-height:1}
+#callIka img,#ikHello img,[data-ika] img{filter:brightness(1.17) saturate(1.13)}
+#ik #callIka img{display:block;width:100%;height:auto;filter:brightness(1.17) saturate(1.13) drop-shadow(0 0 1px #172a5499) drop-shadow(0 2px 3px #172a543b)}
+#callIka svg{width:34px;height:30px;margin:0 0 -2px 10px;filter:drop-shadow(0 1px 2px #18295230)}
+#ik #callIka:active{transform:scale(.95)}
+#ik #callIka:focus-visible{outline:3px solid #172a54;outline-offset:3px}
+#ik #ikaDesk{position:fixed;z-index:155;right:15px;bottom:12px;width:min(408px,calc(100% - 30px));max-height:76vh;max-height:76dvh;background:#f5f6fa;border:1px solid #cbd4e3;border-radius:24px;box-shadow:0 12px 45px #15255038;display:flex;flex-direction:column;overflow:hidden}
+#ikaHead{display:flex;background:#192952;color:white;align-items:center;padding:6px 12px;gap:8px}
+#ik #ikaHead button{color:white;font-size:14px;background:transparent;border:none;padding:4px;min-height:36px}
+#ikaHead b{flex:1}#ikBody{padding:12px 14px 18px;overflow:auto;overscroll-behavior:contain}
+#ikHello,[data-ika]{display:flex;align-items:center;gap:10px}
+#ikHello img,[data-ika] img{width:66px;flex:none;transform-origin:center bottom}
+#ikHello div{background:#fff1ba;border-radius:17px 17px 17px 3px;padding:11px 14px;white-space:pre-line;flex:1}
+#ikActions{display:grid;gap:7px;margin-top:12px}
+#ikActions .important,[data-ika] button{background:#192952;color:white;text-align:center}
+#ikActions .grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#ikActions .grid button{font-size:14px;padding:11px 8px;text-align:center}
+#ikActions input,#ikActions textarea{width:100%;font:inherit;font-size:16px;padding:9px;border-radius:10px;border:1px solid #b5c2d7;background:white;color:#14224b}
+#ikActions small{font-size:13px;line-height:1.6;color:#50607b}
+#ikActions p{margin:2px 0;white-space:pre-line}
+#ikActions label{font-size:14px;font-weight:bold}
+#ikActions .tag{padding:6px 10px;text-align:center;font-size:13px;border-radius:10px;background:#e2eaf6;overflow-wrap:anywhere}
+[data-ika] button{width:100%;margin:8px 0 2px;font-size:14px}
+[data-ika] div{flex:1}
+#mode-custom{padding-bottom:75px}
+@keyframes helloIka{0%{transform:translateY(45px) scale(.5) rotate(12deg);opacity:0}55%{transform:translateY(-8px) rotate(-11deg)}78%{transform:translateY(3px) rotate(4deg)}100%{transform:none}}
+@media(prefers-reduced-motion:no-preference){#ikaDesk:not([hidden]) #ikHello img,[data-ika].wave img{animation:helloIka .6s ease-out}}
+@media(max-width:719px){#ik #ikaDesk{bottom:0;width:100%;right:0;max-height:63vh;max-height:59dvh;border-radius:23px 23px 0 0;padding-bottom:env(safe-area-inset-bottom)}#ikBody{padding:10px 12px 14px}#ikHello img{width:56px}#ik #ikaDesk.wide{max-height:90dvh}#ik #callIka{right:10px}#ikActions textarea{min-height:155px}}
+#ik #ikaDesk{height:min(640px,77dvh);max-height:var(--viewport,95dvh);bottom:var(--lift,12px)}
+#ik #ikaDesk.full{width:min(555px,97vw);height:calc(var(--viewport,100dvh) - 24px);max-height:100dvh}
+#ikaHead{flex:none;gap:6px}
+#ik #ikaHead button{padding:4px 6px;min-height:40px}
+#ikBody{flex:1;min-height:0}
+#ik #ikaDesk:not(.ask) #ikBody{padding-bottom:26px}
+#ikaChat{display:flex;flex-direction:column;min-height:0;flex:1}
+#ikaLog{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:14px 12px;scroll-padding:12px}
+#ikaLog .row{display:flex;align-items:flex-start;gap:7px;margin:0 0 14px;overflow-wrap:anywhere;white-space:pre-line;font-size:16px;line-height:1.65}
+#ikaLog img{width:44px;height:56px;object-fit:contain;filter:brightness(1.17) saturate(1.13)}
+#ikaLog .bubble{padding:10px 13px;background:white;border-radius:3px 18px 18px 18px;box-shadow:0 1px 3px #11274713;min-width:0}
+#ikaLog .user{justify-content:flex-end}
+#ikaLog .user .bubble{background:#ffefb4;border-radius:18px 3px 18px 18px;max-width:88%}
+#ikaLog .choices{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px 10px}
+#ik .choices button,#ik .choices a{font-size:14px;min-height:38px;border-radius:20px;padding:8px 13px;line-height:1.45}
+#ik .choices .important{background:#192952;color:white}
+#ik .choices .important:active{background:#fff1ba;color:#172a54}
+#ik .choices button:hover,#ik .choices a:hover{border-color:#172a54}
+#ikForm{background:white;padding:10px 12px;border-top:1px solid #d8dfec}
+#ikForm div{display:flex;gap:7px}
+#ikForm input{flex:1;min-width:0;font:inherit;font-size:16px;color:#172a54;background:#f5f7fb;border:1px solid #cad4e2;border-radius:21px;padding:9px 13px}
+#ik #ikForm button{background:#ffdc54;color:#172a54;padding:8px 15px;border:none;border-radius:24px}
+#ikForm small{display:block;text-align:center;color:#53627a;font-size:12px;margin-top:5px}
+#ik #ikaDesk.ask #ikBody,#ik #ikaDesk:not(.ask) #ikaChat{display:none}
+#ik #ikaDesk:not(.ask) #ikaTop{background:white;color:#182953;border-radius:12px}
+#ik #ikaDesk.ask #ikaTop{border:1px solid #ffffff66}
+@media(max-width:719px){
+#ik #ikaDesk,#ik #ikaDesk.wide{width:100%;bottom:var(--lift,0px);height:min(62dvh,var(--viewport,100dvh));max-height:var(--viewport,100dvh)}
+#ik #ikaDesk.full,#ik #ikaDesk.typing{width:100%;height:var(--viewport,100dvh);max-height:var(--viewport,100dvh);border-radius:14px 14px 0 0}
+#ik #ikaDesk.typing{padding-bottom:0}
+#ikaHead{padding:5px 8px;gap:2px}
+#ikaHead b{font-size:14px}
+#ik #ikaHead button{font-size:14px;padding:4px 7px}
+#ik #ikaDesk.typing #ikForm small{display:none}
+}
+@media(prefers-reduced-motion:no-preference){#ikaDesk.ask #ikaLog .row:last-of-type img{animation:helloIka .44s ease-out}}
+#ikaChat #ikForm{flex-shrink:0}
+#ikaLog .row{flex-shrink:0}
+#ik #ikaDesk.full #ikaLog{font-size:16px}
+@media(max-width:360px){#ikaHead b{font-size:13px}#ik #ikaHead button{font-size:13px;padding:4px}}
+
+#ik #ikaFeatureTip{
+ position:fixed;right:81px;bottom:calc(39px + env(safe-area-inset-bottom,0px));z-index:150;
+ max-width:calc(100vw - 90px);box-sizing:border-box;pointer-events:none;
+ padding:9px 12px;background:#fff5c8;color:#172a54;border:1px solid #dfcb83;
+ border-radius:16px;box-shadow:0 3px 12px #172a5421;white-space:pre-line;
+ font-size:14px;line-height:1.55;font-weight:600;text-align:left
+}
+#ik #ikaFeatureTip:empty,#ik #callIka[hidden]~#ikaFeatureTip{display:none}
+#ikaFeatureTip::after{content:"";position:absolute;right:-8px;bottom:15px;
+ border-left:9px solid #fff5c8;border-top:6px solid transparent;border-bottom:3px solid transparent}
+
+#ik button,#ik a{touch-action:manipulation}#ik input,#ik textarea{font-size:16px}

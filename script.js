@@ -378,6 +378,7 @@ function updateBag() {
 }
 
 function updateApplique() {
+  appliqueGallery.dispatchEvent(new Event("selectionRefresh"));
   const app = appliques.find((a) => a.id === appliqueSelect.value);
   if (!app) return;
 
@@ -522,11 +523,54 @@ document.addEventListener("DOMContentLoaded", init);
 
 
 // 写真から選ぶ。検索時はすべてのカテゴリーを対象にする。
+function kanaKey(s) {
+ return s.normalize('NFKC').replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+96)).replace(/[\s？！。、!?]/g,'').toLowerCase()
+}
+const deepFish=a=>['goblin-shark','anglerfish','houlai-eso'].includes(a.id)
+// minne店の作品別・累計お気に入り数。写真は現行カタログの対応モチーフ。
+const minneFavorites=[
+ ['trex-ochre','ティラノサウルス',515],
+ ['maguro','マグロ',163],
+ ['whale-shark','ジンベエザメ',149],
+ ['blue-whale','シロナガスクジラ',142],
+ ['velociraptor','ヴェロキラプトル',113]
+]
+// 特集掲載作品のモチーフ（掲載一覧の順、順位なし）
+const minneFeatured=['sea-turtle','whale-shark','maguro','blue-whale','trex-ochre'].map(id=>appliques.find(a=>a.id===id)).filter(Boolean)
+const cutePicks=['orca-pink','emperor-penguin-family','mendako-orange','ranchu','panda','axolotl','chick-penguin','bottlenose-blue'].map(id=>appliques.find(a=>a.id===id)).filter(Boolean)
+const animalGroups=[
+ ['深海魚',/(?:深海|シンカイ)(?:ノ)?(?:魚|ギョ|サカナ|オ魚|オサカナ)/,deepFish],
+ ['深海の生き物',/(?:深海|シンカイ)(?:ノ)?(?:生キ物|生キモノ|イキモノ|生物|セイブツ|仲間)?/,a=>deepFish(a)||a.id==='mendako-orange'],
+ ['カブトムシ',/カブトムシ|カブト虫|兜虫|カブト/,a=>/カブト/.test(a.label)],
+ ['クワガタ',/クワガタムシ|クワガタ虫|クワガタ|鍬形/,a=>/クワガタ/.test(a.label)],
+ ['昆虫',/昆虫|コンチュウ|虫サン|ムシサン|虫|ムシ/,a=>/カブト|クワガタ/.test(a.label)],
+ ['恐竜・古生物',/恐竜・古生物|恐竜|キョウリュウ|古生物|コセイブツ/,a=>a.category==='恐竜'],
+ ['サメ',/サメ|鮫|シャーク/,a=>/ザメ|シャーク|シロワニ|メガロドン/.test(a.label)],
+ ['クジラ',/クジラ|鯨/,a=>/クジラ/.test(a.label)],
+ ['ペンギン',/ペンギン/,a=>/ペンギン/.test(a.label)],
+ ['海の生き物',/海ノ生キ物|海ノ生キモノ|ウミノイキモノ|海ノ仲間|海|ウミ/,a=>a.category==='海'],
+ ['魚',/オ魚|オサカナ|サカナ|魚/,a=>a.category==='海'&&/ザメ|シロワニ|シャーク|タイ|サバ|マグロ|マンタ|アンコウ|マンボウ|エソ|メガロドン|カジキ|ランチュウ/.test(a.label)],
+ ['爬虫類',/爬虫類|ハチュウルイ/,a=>/カメレオン|クロコダイル|ガメ/.test(a.label)]
+]
+function animalGroup(s) {
+ const n=kanaKey(s)
+ if(/^(ウミガメ|海亀|海ガメ|ウミ亀)/.test(n))return
+ const g=animalGroups.find(([,pattern])=>new RegExp('^(?:(?:子供|子ドモ|息子|娘|子|コドモ|ウチノ子)(?:ガ|ハ))?(?:カッコイイ|可愛イ|カワイイ|オススメノ|大好キナ)?(?:'+pattern.source+')(?:ノ|ガ|ヲ|ハ|ッテ|デ|系|柄|好キ|大好キ|モ|ヲ探|探|アル|アリ|有ル|有リ|イマ|イル|居ル|無イ|ナイ|ッテアル|見|ドンナ|何|オススメ|下サ|クダサ|欲シ|希望|バッグ|レッスン|アップリケ|モチーフ|見セテ|ッポイ|下サイ|デス|ダケ|ニ|$)').test(n))
+ return g && {name:g[0],items:appliques.filter(g[2])}
+}
+function catalogMatches(q) {
+ const key=kanaKey(q).replace(/^(海亀|海ガメ|ウミ亀)$/,'ウミガメ')
+ if(/^(minne|ミンネ)?(ノ)?(特集|特集掲載|掲載)(作品)?$/.test(key))return minneFeatured
+ if(/^(人気|人気ランキング|オ気ニ入リ上位|オススメ)$/.test(key))return minneFavorites.map(([id])=>appliques.find(a=>a.id===id)).filter(Boolean)
+ if(/^(カワイイ|可愛イ)(系)?$|^(女ノ子|オンナノコ)(用|向ケ)?$/.test(key))return cutePicks
+ const exact=appliques.filter(a=>kanaKey(a.label)===key)
+ const group=animalGroup(key)
+ if(group&&(!exact.length||group.name==='カブトムシ'))return group.items
+ return appliques.filter(a=>kanaKey(a.label).includes(key))
+}
 function renderGallery() {
-  const query = appliqueSearch.value.trim().normalize("NFKC").toLowerCase();
-  const matches = appliques.filter(a => query
-    ? a.label.normalize("NFKC").toLowerCase().includes(query)
-    : a.category === currentCategory);
+  const query = appliqueSearch.value.trim()
+  const matches = query ? catalogMatches(query) : appliques.filter(a=>a.category===currentCategory)
   document.getElementById("appliqueCount").textContent = matches.length
     ? matches.length + "種類から選べます"
     : "見つかりませんでした。別の名前で探してみてください。";
@@ -552,6 +596,7 @@ function renderGallery() {
       appliqueSelect.value = a.id;
       resetAppliqueTransform();
       updateApplique();
+      appliqueGallery.dispatchEvent(new CustomEvent("motifPicked",{detail:a}));
     });
     appliqueGallery.append(button);
   });

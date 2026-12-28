@@ -12,6 +12,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="images/makinatsu_icon_192.png">
 <meta name="theme-color" content="#ffffff">
+  <link rel="stylesheet" href="ika.css?v=20261228-1">
 </head>
 <body>
  <div id="howtoModal" class="howto-modal">
@@ -268,6 +269,14 @@
     </div>
     <div class="mini-details"><span id="miniLabel"></span><strong id="miniPrice" class="mini-price"></strong><button id="returnToPreview" type="button">大きく見て調整 ↑</button><button id="miniSaveCombination" type="button">＋ この組み合わせを保存</button><p id="miniSaveStatus" class="mini-save-status" role="status"></p><div class="mini-actions"><button id="miniPriceOptions" type="button">オプション</button><button id="jumpToComparison" type="button">保存した３点を比較</button></div></div>
   </aside>
-  <script src="script.js?v=20261222-pteranodon-3"></script>
+  <div id="ik" hidden>
+<button id="callIka" aria-controls="ikaDesk" aria-expanded="false" aria-label="いかちゃんに相談"><svg aria-hidden="true" viewBox="0 0 36 32"><path d="M18 2C8 2 2 7 2 14c0 4.5 2.8 8.4 7.3 10.4L7 30l9-4C26 27 34 22 34 14S27 2 18 2Z" fill="white" stroke="#172a54" stroke-width="2" stroke-linejoin="round"/><g fill="#172a54"><circle cx="11" cy="14" r="2"/><circle cx="18" cy="14" r="2"/><circle cx="25" cy="14" r="2"/></g></svg><img alt=""></button>
+<section id="ikaDesk" role="region" aria-label="いかちゃんのご案内" hidden>
+<div id="ikaHead"><b>あおり いか</b><button id="ikaTop">質問一覧</button><button id="ikaZoom" aria-pressed="false">拡大</button><button id="ikaClose">閉じる ×</button></div>
+<div id="ikaChat"><div id="ikaLog" role="log" aria-label="いかちゃんとの会話"></div>
+<form id="ikForm"><div><input id="ikaInput" maxlength="180" autocomplete="off" enterkeyhint="send" aria-label="いかちゃんへの質問" placeholder="例　洗濯機で洗える？"><button type="submit">送信</button></div><small>自動応答です。個人情報は入力しないでね。質問の種類や操作の回数だけを集計します。</small></form></div>
+<div id="ikBody"><div id="ikHello"><img alt=""><div id="ikaSpeech" aria-live="polite"></div></div><div id="ikActions"></div></div></section></div>
+  <script src="script.js?v=20261228-ika1"></script>
+  <script src="ika.js?v=20261228-1"></script>
 </body>
 </html>
