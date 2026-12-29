@@ -90,3 +90,9 @@
  border-left:9px solid #fff5c8;border-top:6px solid transparent;border-bottom:3px solid transparent}
 
 #ik button,#ik a{touch-action:manipulation}#ik input,#ik textarea{font-size:16px}
+
+#ikaLog{overflow-anchor:none}
+#ikaLog .ikaTurn{display:flow-root}
+#ikaLog .ikaTurn:last-child{min-height:100%}
+#ik #ikaSkip,#ik #ikaMore{align-self:flex-end;flex:none;margin:2px 12px 7px;padding:6px 14px;border:1px solid #b6c2d6;background:#fff;color:#172a54;font-size:14px;min-height:34px;border-radius:18px}
+#ikaLog .bubble{white-space:pre-line}

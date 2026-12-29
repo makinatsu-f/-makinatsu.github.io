@@ -72,12 +72,12 @@ appliqueGallery.addEventListener('motifPicked',({detail:a})=>{
  featureTip.textContent=a.label.split('（')[0]+'のレッスンバッグ、\nminneの特集に載ったんですよ♪'
  tipTimer=setTimeout(dismissTip,4800)
 })
-function close(){dismissTip();if(desk.contains(document.activeElement))document.activeElement.blur();desk.hidden=true;call.hidden=snap();call.setAttribute('aria-expanded','false');if(returnTo?.getClientRects().length)returnTo.focus({preventScroll:true})}
+function close(){finishReply();dismissTip();if(desk.contains(document.activeElement))document.activeElement.blur();desk.hidden=true;call.hidden=snap();call.setAttribute('aria-expanded','false');if(returnTo?.getClientRects().length)returnTo.focus({preventScroll:true})}
 function open(fn){dismissTip();recordIka("開く");returnTo=document.activeElement;desk.hidden=false;call.hidden=true;call.setAttribute('aria-expanded','true');fn();$('ikaClose').focus({preventScroll:true})}
 new MutationObserver(close).observe($('mode-snapshot'),{attributes:true,attributeFilter:['class']})
 $('ikaClose').onclick=close;$('ikaTop').onclick=home;call.onclick=()=>open(home);$('ik').hidden=false;$('ikaAsk').onclick=()=>open(home);$('ikaWrite').onclick=()=>open(()=>compose(''))
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!desk.hidden)close()})
-function show(msg,wide=false){mode(false);desk.classList.toggle('wide',wide);$('ikaSpeech').textContent=msg;list.replaceChildren();$('ikBody').scrollTop=0}
+function show(msg,wide=false){finishReply();mode(false);desk.classList.toggle('wide',wide);$('ikaSpeech').textContent=msg;list.replaceChildren();$('ikBody').scrollTop=0}
 function el(k,text='',parent=list){let n=document.createElement(k);n.textContent=text;parent.append(n);return n}
 function btn(s,f,p=list,prime=false){let b=el('button',s,p);b.onclick=f;if(prime)b.className='important';return b}
 function link(s,url){let a=el('a',s+' ↗');a.target='_blank';a.rel='noopener noreferrer';a.href=url}
@@ -215,7 +215,7 @@ function viewport(){
  desk.style.setProperty('--viewport',Math.round(v.height)+'px')
  const lift=Math.max(0,window.innerHeight-v.height-v.offsetTop)
  if(lift>0)desk.style.setProperty('--lift',lift+'px');else desk.style.removeProperty('--lift')
- if(document.activeElement===input)log.scrollTop=log.scrollHeight
+
 }
 window.visualViewport?.addEventListener('resize',viewport)
 window.visualViewport?.addEventListener('scroll',viewport)
@@ -231,13 +231,90 @@ function bubble(msg,user=false){
  const wrap=document.createElement('div');wrap.className='row'+(user?' user':'')
  if(!user){let img=el('img','',wrap);img.src=squid;img.alt=''}
  el('div',msg,wrap).className='bubble'
- log.insertBefore(wrap,actions)
+ actions.parentNode.insertBefore(wrap,actions)
  return wrap
 }
 function suggestion(label,query=label){btn(label,()=>ask(query),actions)}
+// 質問と回答を一組にして、新しい質問の先頭だけにスクロールする。
+const motionOff=window.matchMedia('(prefers-reduced-motion: reduce)')
+const fullReply=document.createElement('button')
+fullReply.id='ikaSkip'
+fullReply.type='button'
+fullReply.textContent='全文を表示'
+fullReply.hidden=true
+const more=document.createElement('button')
+more.type='button'
+more.id='ikaMore'
+more.hidden=true
+more.textContent='↓ 続きを読む'
+log.after(fullReply,more)
+more.onclick=()=>log.scrollBy({top:Math.max(60,log.clientHeight-42),behavior:motionOff.matches?'auto':'smooth'})
+function updateMore(){
+ if(writing||desk.hidden||!desk.classList.contains('ask')||actions.parentNode===log){
+  more.hidden=true
+  return
+ }
+ const remaining=log.scrollHeight-log.scrollTop-log.clientHeight
+ more.hidden=remaining<=4
+}
+log.addEventListener('scroll',updateMore,{passive:true})
+if(window.ResizeObserver)new ResizeObserver(updateMore).observe(log)
+let writing=null
+function finishReply(){
+ if(!writing)return
+ const {box,text,frame}=writing
+ cancelAnimationFrame(frame)
+ writing=null
+ box.textContent=text
+ fullReply.hidden=true
+ actions.hidden=false
+ log.removeAttribute('aria-busy')
+ requestAnimationFrame(updateMore)
+}
+fullReply.onclick=finishReply
+motionOff.addEventListener?.('change',()=>{if(motionOff.matches)finishReply()})
+function beginTurn(text){
+ finishReply()
+ more.hidden=true
+ actions.replaceChildren()
+ const turn=el('div','',log)
+ turn.className='ikaTurn'
+ turn.append(actions)
+ bubble(text,true)
+}
 function say(msg){
- const row=bubble(msg)
- requestAnimationFrame(()=>{log.scrollTop=log.scrollHeight;if(row.getBoundingClientRect().top<log.getBoundingClientRect().top)log.scrollTop+=row.getBoundingClientRect().top-log.getBoundingClientRect().top-8})
+ finishReply()
+ const turn=actions.parentNode
+ const animate=turn!==log&&msg.length>=40&&!motionOff.matches
+ if(animate)log.setAttribute('aria-busy','true')
+ const row=bubble(animate?'':msg)
+ if(turn===log)return
+ if(animate){
+  const box=row.querySelector('.bubble')
+  const chars=typeof Intl.Segmenter==='function'
+   ?Array.from(new Intl.Segmenter('ja',{granularity:'grapheme'}).segment(msg),part=>part.segment)
+   :Array.from(msg)
+  actions.hidden=true
+  fullReply.hidden=false
+  const job={box,text:msg,frame:0}
+  writing=job
+  const start=performance.now()
+  const speed=Math.min(32,5500/chars.length)
+  let shown=0
+  function type(now){
+   if(writing!==job)return
+   const count=Math.max(1,1+Math.floor((now-start)/speed))
+   if(count>=chars.length){finishReply();return}
+   if(count>shown){box.textContent=chars.slice(0,count).join('');shown=count}
+   job.frame=requestAnimationFrame(type)
+  }
+  type(start)
+ }
+ requestAnimationFrame(()=>{
+  if(turn!==log.lastElementChild||!desk.classList.contains('ask')||desk.hidden)return
+  log.scrollTop+=turn.getBoundingClientRect().top-log.getBoundingClientRect().top-12
+  updateMore()
+ })
 }
 function chat(){
  mode(true)
@@ -245,7 +322,7 @@ function chat(){
  started=true
  say('はいっ！ お呼びですか？\nあおり いかです。気になることをひとこと、イカがですか？')
  suggestion('いつ発送？');suggestion('洗える？');suggestion('注文のしかた');suggestion('生き物を探す');suggestion('相談文を作る')
- }else requestAnimationFrame(()=>log.scrollTop=log.scrollHeight)
+ }
 }
 top.onclick=()=>desk.classList.contains('ask')?home():chat()
 call.onclick=()=>open(chat);$('ikaAsk').onclick=()=>open(chat)
@@ -411,7 +488,7 @@ function introduceIka(q,addressed){
 }
 function ask(raw){
  const text=raw.trim();if(!text)return
- chat();actions.replaceChildren();bubble(text,true)
+ chat();beginTurn(text)
  let n=normalize(text).replace(/海亀|海ガメ|ウミ亀/g,'ウミガメ').toUpperCase().replace(/[？?！!。、]/g,'')
  const exact=Object.keys(faqs).find(k=>normalize(k).toUpperCase().replace(/[？?！!。、]/g,'')===n)
  const previousPair=awaitingPair
@@ -436,6 +513,13 @@ function ask(raw){
  recordIka('納期・発送');say(shippingText());btn('注文のしかた',()=>ask('注文のしかた'),actions);return
  }
  if(exact)return reply(exact)
+ const help=n.replace(/^イカチャン[、,]?/,'').replace(/^(コノ)?(オーダー)?カタログ(ノ|ハ|ッテ|ヲ)?/,'')
+ if(/^(使イ方|ツカイカタ|使イカタ|ツカイ方|操作方法|使ウ方法|ドウ(ヤッテ)?使|ドウ(ヤッテ)?ツカ|ドウヤッテ操作|使エナイ|使イ方ガ|何カラ始|何カラスレ|ドコカラ始|ハジメテデス|初メテデス|ヤリ方|ヤリカタ|ヘルプ|HELP)/.test(help)||/カタログ(ノ|ッテ|ハ)?(使イ方|ツカイカタ|操作方法|ドウ使)/.test(n)||/^(コノ)?(サイト|ページ|画面|コレ|ココ)(ノ|ハ|ッテ)?(使イ方|ツカイカタ|ドウ使|操作方法)/.test(help)){
+  recordIka('注文・変更')
+  say('① バッグの色と好きな生き物を選びます。\n② オプションと合計金額を確認します。\n③「選んだバッグを確認」で赤枠の中をスクショして、LINEかminneで送ってくださいね♪\n詳しくは画面右上の「使い方」をどうぞ。')
+  btn('使い方を開く',()=>{close();$('howtoButton').click()},actions,true)
+  return
+ }
  const school=/園|学校|小学|入学|指定|サイズ|寸法|規定/.test(n)
  const handout=/オ便リ|便リ|オタヨリ|プリント|シオリ|手紙|配布資料|要項/.test(n)
  const photo=/写真|画像|スクショ/.test(n)
