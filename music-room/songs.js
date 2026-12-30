@@ -9,6 +9,7 @@ export const categories = [
 // 曲を増やすときは、この一覧に1件追加します。音声はリポジトリ直下、画像は music-room/images/ へ。
 // order は追加順。既存 music.html の曲名・対応ファイルをそのまま保持。
 export const songs = [
+  { id: 'song-17', order: 17, title: 'まあ何とかなるさ（チョウチンアンコウのテーマソング）', category: 'sea', keywords: 'まあなんとかなるさ ちょうちんあんこう あんこう 深海魚 しんかいぎょ 電池切れ', audio: 'song_17.mp3', image: 'thumb_17.jpg', duration: 33 },
   { id: 'song-16', order: 16, title: 'ザッブーン！バショウカジキ', category: 'sea', keywords: 'ばしょうかじき バショウカジキ かじき カジキ ざっぶーん 海 魚 セイルフィッシュ sailfish', audio: 'song_16.mp3', image: 'thumb_16.jpg', duration: 45 },
   { id: 'song-15', order: 15, title: '白と黒のしましま模様（イヌザメ）', category: 'sea', keywords: 'しろとくろのしましまもよう イヌザメ いぬざめ サメ 幼魚', audio: 'song_15.mp3', image: 'thumb_15.jpg', duration: 66 },
   { id: 'song-14', order: 14, title: '世界にひとつの宝物', category: 'makinatsu', keywords: 'せかいにひとつのたからもの オーダー わくわく ものづくり', audio: 'song_14.mp3', image: 'thumb_14.jpeg', duration: 82 },
